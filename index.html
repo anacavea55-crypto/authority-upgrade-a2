@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authority Upgrade A2 | TalkFlow Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e293b;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e2e8f0;
+      --success: #0f766e;
+      --success-bg: #ccfbf1;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2.25rem 1.5rem 2rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #fbbf24;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .site-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Module Navigation */
+    .module-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mod-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .mod-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .mod-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .mod-btn .mod-num {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .mod-btn.active .mod-num {
+      color: #fbbf24;
+    }
+
+    .mod-btn .mod-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .module-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .module-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .module-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+
+    .module-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Step Tabs */
+    .step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-tab {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.5rem 1.05rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .step-tab:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .step-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Story Box */
+    .story-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.35rem 1.5rem;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .story-box h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .story-box p {
+      margin-bottom: 0.8rem;
+    }
+
+    .story-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .vocab-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      font-weight: 600;
+      padding: 0.02rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .vocab-bank {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .bank-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* Multiple Choice */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 0.9rem;
+      background: #ffffff;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      font-size: 0.96rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .opt-label:hover {
+      background: var(--surface-alt);
+    }
+
+    .opt-label.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .opt-label.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Fill in the Blanks */
+    .word-bank-bar {
+      background: var(--surface-alt);
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .word-bank-bar strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .fitb-row {
+      margin-bottom: 0.85rem;
+      padding: 0.75rem 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .fitb-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.32rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-width: 145px;
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .fitb-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .fitb-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .fitb-hint {
+      font-size: 0.82rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    /* Matching */
+    .match-grid {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 210px) 1fr;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-term {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .match-select.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .match-select.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Actions & Feedback */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #334155;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .score-box {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .score-box.show {
+      display: inline-block;
+    }
+
+    .score-box.good {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .score-box.mid {
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand-tag">TalkFlow Academy · Authority Upgrade A2</div>
+      <h1>Real-World Travel & Operations Lab</h1>
+      <p class="subtitle">6 Modules · Stories, Comprehension Quiz, Fill in the Blanks &amp; Vocabulary Matching</p>
+    </div>
+    <div class="site-badge">anavea.online</div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="module-nav" id="moduleNav" aria-label="Modules"></nav>
+  <main id="moduleContent"></main>
+</div>
+
+<footer>
+  TalkFlow Academy · Strategic English Training · anavea.online
+</footer>
+
+<script>
+const modules = [
+  {
+    id: 1,
+    shortTitle: "Airport Logistics",
+    title: "Module 1: Airport Logistics & Travel Essentials",
+    desc: "Navigate check-in, security, delays, and boarding gates with clarity and control.",
+    storyTitle: "An Unexpected Delay at the Airport",
+    story: [
+      "It was a rainy Monday morning, and Sarah was ready for her trip to Paris. She arrived at the <span class='vocab-pill'>airport</span> three hours before her flight and went straight to the <span class='vocab-pill'>check-in</span> desk. She showed her <span class='vocab-pill'>passport</span>, weighed her <span class='vocab-pill'>luggage</span>, and attached a <span class='vocab-pill'>luggage tag</span> to her heavy <span class='vocab-pill'>suitcase</span>. She only brought one <span class='vocab-pill'>carry-on bag</span> onto the plane.",
+      "After receiving her <span class='vocab-pill'>boarding pass</span> with an <span class='vocab-pill'>aisle seat</span>, she went through the <span class='vocab-pill'>security check</span> and walked to her <span class='vocab-pill'>boarding gate</span>. However, after an hour of waiting, an announcement came through the speakers: "Due to bad weather, the departure of Flight 721 has a two-hour <span class='vocab-pill'>delay</span>."",
+      "Sarah looked around the <span class='vocab-pill'>boarding area</span>. She decided to get a coffee and sit near a <span class='vocab-pill'>power outlet</span> to charge her phone. She also checked her <span class='vocab-pill'>layover</span> time in Madrid before her <span class='vocab-pill'>final destination</span>.",
+      "Finally, boarding began. The <span class='vocab-pill'>flight attendant</span> greeted everyone with a smile. Sarah took her seat inside the <span class='vocab-pill'>cabin</span> and relaxed before a smooth <span class='vocab-pill'>takeoff</span>."
+    ],
+    vocabHighlights: ["passport", "luggage", "suitcase", "carry-on bag", "boarding pass", "aisle seat", "security check", "boarding gate", "delay", "power outlet", "layover", "final destination", "takeoff"],
+    mc: [
+      { q: "Where was Sarah traveling to?", opts: ["London", "Paris", "Madrid", "Rome"], a: 1 },
+      { q: "How many hours before her flight did she arrive at the airport?", opts: ["One hour", "Two hours", "Three hours", "Four hours"], a: 2 },
+      { q: "What kind of seat was on her boarding pass?", opts: ["Window seat", "Middle seat", "Aisle seat", "Back seat"], a: 2 },
+      { q: "Why was Flight 721 delayed for two hours?", opts: ["Lost luggage", "Bad weather", "Security check", "No pilot"], a: 1 },
+      { q: "What did Sarah do while waiting in the boarding area?", opts: ["She went to customs", "She charged her phone near a power outlet", "She returned to check-in", "She left the airport"], a: 1 },
+      { q: "Where did Sarah have a layover?", opts: ["Paris", "New York", "Madrid", "Chicago"], a: 2 }
+    ],
+    fitb: [
+      { before: "Sarah showed her", after: "at the check-in desk.", ans: "passport" },
+      { before: "She checked her heavy", after: "and kept one carry-on bag.", ans: "luggage" },
+      { before: "Due to bad weather, the flight had a two-hour", after: ".", ans: "delay" },
+      { before: "Sarah charged her phone using a", after: "in the boarding area.", ans: "power outlet" },
+      { before: "She walked to her", after: "after passing the security check.", ans: "boarding gate" },
+      { before: "The", after: "greeted passengers with a smile as they boarded.", ans: "flight attendant" }
+    ],
+    match: [
+      { term: "Boarding pass", def: "The card or document that allows you to get on the plane." },
+      { term: "Delay", def: "When a flight leaves or arrives later than expected." },
+      { term: "Luggage", def: "Bags and suitcases you carry when traveling." },
+      { term: "Power outlet", def: "A socket where you can plug in and charge your phone or laptop." },
+      { term: "Layover / Stopover", def: "A short stop in a city before continuing to your final destination." },
+      { term: "Security check", def: "The area where staff inspect your bags and documents for safety." }
+    ]
+  },
+  {
+    id: 2,
+    shortTitle: "Hotel & Check-in",
+    title: "Module 2: International Accommodation & Check-in Protocols",
+    desc: "Handle reservations, room upgrades, check-in/out times, and hotel services.",
+    storyTitle: "Mr. Hannighan at The Grand Woodward Hotel",
+    story: [
+      "Charles Hannighan called The Grand Woodward Hotel to make a <span class='vocab-pill'>reservation</span> for September 24th. He needed a <span class='vocab-pill'>double room</span> for two nights with an ocean view. The <span class='vocab-pill'>hotel receptionist</span> confirmed the <span class='vocab-pill'>rate</span> was $590 per night and told him <span class='vocab-pill'>check-in</span> was at 2:00 p.m.",
+      "When Mr. Hannighan arrived, he showed his booking at the <span class='vocab-pill'>front desk</span>. The receptionist told him breakfast and a free airport <span class='vocab-pill'>shuttle</span> were included, along with <span class='vocab-pill'>amenities</span> like <span class='vocab-pill'>free Wi-Fi</span>, a <span class='vocab-pill'>swimming pool</span>, and 24-hour <span class='vocab-pill'>room service</span>. His room was 487 on the fourth floor.",
+      "On his last morning, Mr. Hannighan went down to the <span class='vocab-pill'>lobby</span> before <span class='vocab-pill'>check-out</span> at 12:00 p.m. He paid a mini-bar charge of $37.50 with his Visa card, asked for a <span class='vocab-pill'>receipt</span>, and took the free shuttle bus, which takes 25 minutes to reach the airport."
+    ],
+    vocabHighlights: ["reservation", "double room", "hotel receptionist", "rate", "check-in", "check-out", "amenities", "free Wi-Fi", "room service", "swimming pool", "receipt", "shuttle"],
+    mc: [
+      { q: "What date does Mr. Hannighan arrive at the hotel?", opts: ["September 22nd", "September 24th", "October 2nd", "September 28th"], a: 1 },
+      { q: "How many nights will he stay?", opts: ["One night", "Two nights", "Three nights", "Four nights"], a: 1 },
+      { q: "What is his room number and floor?", opts: ["Room 478, 3rd floor", "Room 487, 4th floor", "Room 407, 4th floor", "Room 305, 3rd floor"], a: 1 },
+      { q: "What is included in the room rate?", opts: ["Mini-bar drinks", "Room service and spa", "Breakfast and airport shuttle", "Parking and laundry"], a: 2 },
+      { q: "What time is check-out?", opts: ["10:00 a.m.", "11:00 a.m.", "12:00 p.m.", "2:00 p.m."], a: 2 },
+      { q: "How much does he pay for the mini-bar, and what does he ask for?", opts: ["$27.50 / A map", "$37.50 / A receipt", "$17.50 / A taxi", "$37.50 / A late check-out"], a: 1 }
+    ],
+    fitb: [
+      { before: "Mr. Hannighan called the hotel to make a", after: "for two nights.", ans: "reservation" },
+      { before: "The", after: "welcomed him and handed him the key to room 487.", ans: "hotel receptionist" },
+      { before: "The hotel offers great", after: "including a gym and a swimming pool.", ans: "amenities" },
+      { before: "You can order dinner directly to your room using", after: ".", ans: "room service" },
+      { before: "He checked out at 12:00 p.m. and asked for a", after: "after paying.", ans: "receipt" },
+      { before: "The free airport", after: "takes about 25 minutes.", ans: "shuttle" }
+    ],
+    match: [
+      { term: "Hotel receptionist", def: "The person who welcomes guests and gives the room key." },
+      { term: "Guest", def: "The person who stays at a hotel." },
+      { term: "Check-in", def: "When you arrive at the hotel and register." },
+      { term: "Check-out", def: "When you leave the hotel and return the key." },
+      { term: "Rate", def: "The price you pay for one night." },
+      { term: "Cancellation policy", def: "The rules about cancelling a booking." }
+    ]
+  },
+  {
+    id: 3,
+    shortTitle: "Dining & Complaints",
+    title: "Module 3: Executive Dining & Conflict Resolution",
+    desc: "Order with confidence, question mistakes on the bill, and resolve restaurant complaints politely.",
+    storyTitle: "An Imperfect Business Dinner",
+    story: [
+      "Ana wanted to <span class='vocab-pill'>book a table for two</span> for a client meeting. When they arrived, she politely asked, "<span class='vocab-pill'>Could I see the menu, please?</span>" She asked the waiter, "What is the <span class='vocab-pill'>soup of the day</span>?" and "What do you <span class='vocab-pill'>recommend</span>?"",
+      "However, <span class='vocab-pill'>the service was very slow</span>. After waiting forty minutes, Ana said, "Excuse me, we've been waiting for a long time." When the dishes finally arrived, there was a problem: she had to tell the waiter, "<span class='vocab-pill'>This food is cold</span>," and her client noticed, "<span class='vocab-pill'>This is not what I ordered</span>."",
+      "The waiter apologized immediately and brought fresh meals and extra water. At the end of the evening, Ana asked, "<span class='vocab-pill'>Can I have the bill, please?</span>" She noticed an extra drink charged by accident and calmly stated, "<span class='vocab-pill'>I think there's a mistake in the bill</span>." After the correction, she asked, "Do you <span class='vocab-pill'>accept credit cards</span>?" and paid smoothly."
+    ],
+    vocabHighlights: ["book a table", "menu", "soup of the day", "recommend", "the service is very slow", "this food is cold", "not what I ordered", "bill", "mistake in the bill", "accept credit cards"],
+    mc: [
+      { q: "Why did Ana book a table for two?", opts: ["For a birthday party", "For a client meeting", "For a quick lunch alone", "For a family dinner"], a: 1 },
+      { q: "How long did they wait before Ana spoke to the waiter?", opts: ["15 minutes", "25 minutes", "40 minutes", "1 hour"], a: 2 },
+      { q: "What was wrong with Ana's food?", opts: ["It was too salty", "It was cold", "It was missing", "It was spicy"], a: 1 },
+      { q: "What problem did her client have?", opts: ["His water was warm", "He didn't get a menu", "It was not what he ordered", "He lost his wallet"], a: 2 },
+      { q: "What did Ana notice on the bill?", opts: ["A discount", "An extra drink charged by accident", "A wrong date", "No tax"], a: 1 },
+      { q: "How did Ana pay at the end?", opts: ["In cash", "With a check", "By credit card", "By bank transfer"], a: 2 }
+    ],
+    fitb: [
+      { before: "I'd like to", after: "for two at 8:00 p.m.", ans: "book a table" },
+      { before: "Could I see the", after: ", please?", ans: "menu" },
+      { before: "Excuse me, this food is", after: ". Could you warm it up?", ans: "cold" },
+      { before: "I think there's a", after: "in the bill.", ans: "mistake" },
+      { before: "Can I have the", after: ", please? We are ready to pay.", ans: "bill" },
+      { before: "Do you", after: "credit cards here?", ans: "accept" }
+    ],
+    match: [
+      { term: "This food is cold.", def: "You say this when your meal is not warm enough." },
+      { term: "This is not what I ordered.", def: "You tell the waiter there has been a mistake with your order." },
+      { term: "Can I have the bill, please?", def: "You ask to pay for your food." },
+      { term: "We've been waiting for a long time.", def: "You politely complain that your food or waiter is late." },
+      { term: "Could you bring me some water?", def: "You ask for something extra to drink." },
+      { term: "The service is very slow today.", def: "You express frustration about the waiter taking too long." }
+    ]
+  },
+  {
+    id: 4,
+    shortTitle: "Urban Mobility",
+    title: "Module 4: Urban Mobility & Public Transport Command",
+    desc: "Master US transit hubs, fares, tap-to-pay, rental car tolls, and highway lanes.",
+    storyTitle: "Navigating the US Commuting System",
+    story: [
+      "During his business week on the East Coast, Marcos landed at a busy <span class='vocab-pill'>transit hub</span>. Instead of waiting at the <span class='vocab-pill'>ticket counter</span>, he used <span class='vocab-pill'>tap-to-pay</span> with his phone at the <span class='vocab-pill'>turnstile</span> and walked straight to <span class='vocab-pill'>Track 4</span>. Because he traveled during quieter hours, he paid an <span class='vocab-pill'>off-peak fare</span> instead of the more expensive <span class='vocab-pill'>peak fare</span>.",
+      "The next day, he rented a car to visit a client outside the city. Before leaving the lot, he remembered a key rule: ask the rental agent about their policy for electronic tolls. Many US highways are <span class='vocab-pill'>toll roads</span> with no cash booths.",
+      "His car had a <span class='vocab-pill'>toll transponder</span> for <span class='vocab-pill'>E-ZPass</span> on the windshield. Marcos decided to opt in so he wouldn't get hit by a massive <span class='vocab-pill'>admin fee</span> from <span class='vocab-pill'>Pay-by-Plate</span> cameras. On the highway, he avoided the <span class='vocab-pill'>HOV lane</span> because he was driving alone and did not want a heavy ticket."
+    ],
+    vocabHighlights: ["transit hub", "ticket counter", "turnstile", "tap-to-pay", "off-peak fare", "peak fare", "toll road", "toll transponder", "E-ZPass", "Pay-by-Plate", "HOV lane"],
+    mc: [
+      { q: "How did Marcos pay to enter the train platform?", opts: ["Cash at the ticket counter", "Tap-to-pay at the turnstile", "A monthly pass", "A paper check"], a: 1 },
+      { q: "Why did he pay an off-peak fare?", opts: ["He had a discount code", "He traveled during quieter hours", "He bought a one-way ticket", "He took a bus"], a: 1 },
+      { q: "What is the regional electronic toll system in the Northeast called?", opts: ["SunPass", "FasTrak", "E-ZPass", "TxTag"], a: 2 },
+      { q: "What happens if you decline the toll transponder and drive through an ETC-only lane?", opts: ["The toll is free", "The rental company charges the toll plus a heavy admin fee", "You pay cash at the exit", "Nothing happens"], a: 1 },
+      { q: "Why did Marcos avoid the HOV lane?", opts: ["It was closed", "It was too slow", "He was driving alone", "He didn't have cash"], a: 2 },
+      { q: "What question should you always ask before leaving a US rental car lot?", opts: ["Where is the gas station?", "What is your policy and daily fee for electronic tolls?", "Can I drive in the HOV lane?", "Is breakfast included?"], a: 1 }
+    ],
+    fitb: [
+      { before: "A major station where multiple train and bus lines connect is a", after: ".", ans: "transit hub" },
+      { before: "In the US, the price you pay to travel on public transit is called the", after: ".", ans: "fare" },
+      { before: "You scan your ticket or tap your card at the", after: "to enter the platform.", ans: "turnstile" },
+      { before: "A highway where you must pay a fee to drive is a", after: ".", ans: "toll road" },
+      { before: "The small windshield device that pays tolls automatically is a", after: ".", ans: "toll transponder" },
+      { before: "The restricted highway lane reserved for two or more passengers is the", after: ".", ans: "HOV lane" }
+    ],
+    match: [
+      { term: "Fare", def: "The price you pay to travel on public transportation." },
+      { term: "Peak fare", def: "A higher ticket price charged during rush hour." },
+      { term: "Round-trip ticket", def: "A ticket to a destination and back again." },
+      { term: "Tap-to-pay", def: "Using a contactless card or phone directly at the turnstile." },
+      { term: "Pay-by-Plate", def: "A camera system that reads your license plate and bills you." },
+      { term: "HOV Lane", def: "A carpool lane reserved for vehicles with two or more people." }
+    ]
+  },
+  {
+    id: 5,
+    shortTitle: "Health & Emergencies",
+    title: "Module 5: Emergency Response & Health Protocols",
+    desc: "Describe symptoms clearly to a doctor and fill prescriptions confidently at a pharmacy.",
+    storyTitle: "An Unplanned Visit to the Doctor & Pharmacy",
+    story: [
+      "While traveling for work, Carlos woke up with a high <span class='vocab-pill'>fever</span>, a terrible <span class='vocab-pill'>headache</span>, and a <span class='vocab-pill'>sore throat</span>. He also felt weak and had a bad <span class='vocab-pill'>cough</span>. He went to a nearby clinic to see a doctor.",
+      "The doctor asked about his <span class='vocab-pill'>symptoms</span> and measured his temperature and <span class='vocab-pill'>blood pressure</span>. "Are you allergic to any medication?" the doctor asked. Carlos replied, "No, I'm not." The doctor explained he might have the flu or a throat infection and wrote him a <span class='vocab-pill'>prescription</span>.",
+      "Next, Carlos walked to the <span class='vocab-pill'>pharmacy</span> to buy his <span class='vocab-pill'>medicine</span>. The pharmacist handed him the <span class='vocab-pill'>tablets</span> and said, "Take one tablet every eight hours after meals and drink plenty of water." Carlos also bought throat <span class='vocab-pill'>lozenges</span> for $12.50 so he could recover quickly."
+    ],
+    vocabHighlights: ["fever", "headache", "sore throat", "cough", "symptoms", "blood pressure", "prescription", "pharmacy", "medicine", "lozenges"],
+    mc: [
+      { q: "Which symptoms did Carlos wake up with?", opts: ["A twisted ankle and rash", "Fever, headache, sore throat, and cough", "Toothache and sunburn", "Only a stomachache"], a: 1 },
+      { q: "What did the doctor measure during the check-up?", opts: ["His height and weight", "His temperature and blood pressure", "His vision", "His luggage"], a: 1 },
+      { q: "What important question did the doctor ask before prescribing medicine?", opts: ["Do you have a passport?", "Are you allergic to any medication?", "Where is your hotel?", "How did you get here?"], a: 1 },
+      { q: "Where did Carlos go to buy the medicine?", opts: ["To the bakery", "To the embassy", "To the pharmacy", "To the library"], a: 2 },
+      { q: "How often must Carlos take the tablets?", opts: ["Once a day", "Every eight hours after meals", "Only at night", "Every two hours"], a: 1 },
+      { q: "How much did the extra lozenges cost?", opts: ["$10.00", "$12.50", "$17.50", "$29.00"], a: 1 }
+    ],
+    fitb: [
+      { before: "If your body temperature is higher than normal, you have a", after: ".", ans: "fever" },
+      { before: "The doctor asked Carlos to describe his", after: ".", ans: "symptoms" },
+      { before: "You need an official", after: "from a doctor to buy certain medicines.", ans: "prescription" },
+      { before: "She went to the", after: "to buy aspirin and cough syrup.", ans: "pharmacy" },
+      { before: "My throat hurts badly. I think I have a", after: ".", ans: "sore throat" },
+      { before: "If you cut your finger, put a", after: "on it to protect the wound.", ans: "bandage" }
+    ],
+    match: [
+      { term: "Prescription", def: "An official paper from a doctor allowing you to buy medicine." },
+      { term: "Pharmacy", def: "A shop where you buy medicine and health supplies." },
+      { term: "Symptom", def: "A sign in your body showing you are ill, like a fever or cough." },
+      { term: "Painkiller", def: "Medicine that reduces or removes physical pain." },
+      { term: "Blood pressure", def: "The measure of the force of blood flowing through your body." },
+      { term: "Allergy", def: "A bad reaction your body has to certain foods or medicines." }
+    ]
+  },
+  {
+    id: 6,
+    shortTitle: "Problem Solving",
+    title: "Module 6: Critical Problem Solving & Document Security",
+    desc: "Resolve lost luggage, declined cards, lost passports, embassy protocols, and refunds.",
+    storyTitle: "Three Travel Crises Solved in One Trip",
+    story: [
+      "Mario arrived in Paris after a long flight, but his suitcase did not appear at baggage claim. Staying calm, he went to the <span class='vocab-pill'>Lost and Found</span> counter, gave his <span class='vocab-pill'>flight number</span>, and filled out a <span class='vocab-pill'>form</span> to report his missing luggage.",
+      "Later, his travel partner Laura tried to buy souvenirs in Rome, but the shop assistant said, "Your <span class='vocab-pill'>credit card</span> was <span class='vocab-pill'>declined</span>." Feeling embarrassed at first, Laura tried again, then calmly paid in <span class='vocab-pill'>cash</span> and called her <span class='vocab-pill'>bank</span> to unlock the card.",
+      "The next morning at a hotel near Times Square, Mario realized his <span class='vocab-pill'>passport</span> was missing! He immediately spoke to the hotel receptionist, who gave him clear instructions: first go to the nearest <span class='vocab-pill'>police station</span> to <span class='vocab-pill'>report</span> the loss, and then visit his country's <span class='vocab-pill'>embassy</span> to request a temporary passport. Because he was charged twice for a cancelled tour, he also asked the <span class='vocab-pill'>manager</span> for a <span class='vocab-pill'>refund</span>."
+    ],
+    vocabHighlights: ["Lost and Found", "flight number", "credit card", "declined", "cash", "passport", "police station", "report", "embassy", "manager", "refund", "complaint"],
+    mc: [
+      { q: "Where did Mario go when his suitcase didn't arrive?", opts: ["To the embassy", "To the Lost and Found counter", "To the police station", "To the bank"], a: 1 },
+      { q: "What information did the airport assistant ask Mario for?", opts: ["His bank PIN", "His hotel room number", "His flight number", "His credit card"], a: 2 },
+      { q: "What happened to Laura's credit card in the shop?", opts: ["It was stolen", "It was declined", "It was broken", "It worked the second time"], a: 1 },
+      { q: "How did Laura finally pay for the souvenirs?", opts: ["With another card", "With cash", "With a check", "By phone"], a: 1 },
+      { q: "Where must you go first if you lose your passport abroad?", opts: ["To the pharmacy", "To the nearest police station to report the loss", "To the supermarket", "To the train station"], a: 1 },
+      { q: "Where do you go to get a new or temporary passport?", opts: ["Your country's embassy", "The hotel front desk", "The bank", "The airline counter"], a: 0 }
+    ],
+    fitb: [
+      { before: "I lost my", after: ", so I need to visit my country's embassy.", ans: "passport" },
+      { before: "The shop assistant said my credit card was", after: ".", ans: "declined" },
+      { before: "I left my wallet in a taxi. I need to go to the", after: "to report it.", ans: "police station" },
+      { before: "The hotel charged me twice. I need to ask for a", after: ".", ans: "refund" },
+      { before: "The food was cold, so I asked to speak to the", after: ".", ans: "manager" },
+      { before: "Excuse me, I would like to make a", after: "about my noisy room.", ans: "complaint" }
+    ],
+    match: [
+      { term: "Embassy", def: "The office of a country's government in another country." },
+      { term: "Police station", def: "The local office where you report theft or lost documents." },
+      { term: "Refund", def: "Money returned when a service is canceled or unsatisfactory." },
+      { term: "Complaint", def: "A formal statement that something is wrong or not satisfactory." },
+      { term: "Declined", def: "When a credit card payment is not accepted." },
+      { term: "Report", def: "To officially inform authorities about an incident or loss." }
+    ]
+  }
+];
+
+let currentModIdx = 0;
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderNav() {
+  const nav = document.getElementById("moduleNav");
+  nav.innerHTML = modules.map((m, idx) => `
+    <button class="mod-btn ${idx === currentModIdx ? 'active' : ''}" onclick="selectModule(${idx})">
+      <span class="mod-num">Module ${m.id}</span>
+      <span class="mod-title">${m.shortTitle}</span>
+    </button>
+  `).join("");
+}
+
+function selectModule(idx) {
+  currentModIdx = idx;
+  renderNav();
+  renderModule();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".step-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".step-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+  });
+}
+
+function renderModule() {
+  const m = modules[currentModIdx];
+  const shuffledDefs = shuffle(m.match.map(item => item.def));
+  const wordBank = shuffle(m.fitb.map(item => item.ans));
+
+  const main = document.getElementById("moduleContent");
+  main.innerHTML = `
+    <section class="card">
+      <div class="module-header">
+        <div class="module-kicker">Authority Upgrade A2 · Module ${m.id} of 6</div>
+        <h2>${m.title}</h2>
+        <p class="module-desc">${m.desc}</p>
+      </div>
+
+      <div class="step-tabs" role="tablist">
+        <button class="step-tab active" data-tab="story" onclick="switchTab('story')">1. Story</button>
+        <button class="step-tab" data-tab="mc" onclick="switchTab('mc')">2. Multiple Choice</button>
+        <button class="step-tab" data-tab="fitb" onclick="switchTab('fitb')">3. Fill in the Blanks</button>
+        <button class="step-tab" data-tab="match" onclick="switchTab('match')">4. Match Definitions</button>
+      </div>
+
+      <!-- STORY -->
+      <div class="step-panel active" id="panel-story">
+        <div class="story-box">
+          <h3>${m.storyTitle}</h3>
+          ${m.story.map(p => `<p>${p}</p>`).join("")}
+        </div>
+        <div class="vocab-bank">
+          ${m.vocabHighlights.map(v => `<span class="bank-chip">${v}</span>`).join("")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="switchTab('mc')">Go to Multiple Choice &rarr;</button>
+        </div>
+      </div>
+
+      <!-- MULTIPLE CHOICE -->
+      <div class="step-panel" id="panel-mc">
+        ${m.mc.map((item, qIdx) => `
+          <div class="quiz-item" id="mc-q-${qIdx}">
+            <div class="quiz-q">${qIdx + 1}. ${item.q}</div>
+            <div class="options">
+              ${item.opts.map((opt, oIdx) => `
+                <label class="opt-label" id="mc-opt-${qIdx}-${oIdx}">
+                  <input type="radio" name="mc-${qIdx}" value="${oIdx}" />
+                  <span>${opt}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+        <div class="actions">
+          <button class="btn btn-primary" onclick="checkMC()">Check Answers</button>
+          <button class="btn btn-secondary" onclick="switchTab('fitb')">Next: Fill in the Blanks &rarr;</button>
+          <span class="score-box" id="mc-score"></span>
+        </div>
+      </div>
+
+      <!-- FILL IN THE BLANKS -->
+      <div class="step-panel" id="panel-fitb">
+        <div class="word-bank-bar">
+          <strong>Word Bank</strong>
+          ${wordBank.join(" &nbsp;•&nbsp; ")}
+        </div>
+        ${m.fitb.map((item, idx) => `
+          <div class="fitb-row">
+            <span>${idx + 1}. ${item.before}</span>
+            <input type="text" class="fitb-input" id="fitb-${idx}" placeholder="type here..." autocomplete="off" />
+            <span>${item.after}</span>
+            <span class="fitb-hint" id="fitb-hint-${idx}"></span>
+          </div>
+        `).join("")}
+        <div class="actions">
+          <button class="btn btn-primary" onclick="checkFITB()">Check Answers</button>
+          <button class="btn btn-secondary" onclick="switchTab('match')">Next: Match Definitions &rarr;</button>
+          <span class="score-box" id="fitb-score"></span>
+        </div>
+      </div>
+
+      <!-- MATCHING -->
+      <div class="step-panel" id="panel-match">
+        <p style="font-size:0.9rem; color: var(--text-muted); margin-bottom:1rem;">
+          Match each English term on the left with its correct definition on the right.
+        </p>
+        <div class="match-grid">
+          ${m.match.map((item, idx) => `
+            <div class="match-row">
+              <div class="match-term">${idx + 1}. ${item.term}</div>
+              <select class="match-select" id="match-${idx}">
+                <option value="">— Select definition —</option>
+                ${shuffledDefs.map(d => `<option value="${d.replace(/"/g, '&quot;')}">${d}</option>`).join("")}
+              </select>
+            </div>
+          `).join("")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="checkMatch()">Check Matches</button>
+          <button class="btn btn-secondary" onclick="renderModule()">Reset Exercise</button>
+          <span class="score-box" id="match-score"></span>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function showScore(elId, correct, total) {
+  const el = document.getElementById(elId);
+  el.textContent = `Score: ${correct} / ${total}`;
+  el.className = `score-box show ${correct === total ? 'good' : 'mid'}`;
+}
+
+function checkMC() {
+  const m = modules[currentModIdx];
+  let correct = 0;
+  m.mc.forEach((item, qIdx) => {
+    const selected = document.querySelector(`input[name="mc-${qIdx}"]:checked`);
+    item.opts.forEach((_, oIdx) => {
+      const label = document.getElementById(`mc-opt-${qIdx}-${oIdx}`);
+      label.classList.remove("correct", "wrong");
+      if (oIdx === item.a) label.classList.add("correct");
+    });
+    if (selected) {
+      const val = parseInt(selected.value, 10);
+      if (val === item.a) {
+        correct++;
+      } else {
+        document.getElementById(`mc-opt-${qIdx}-${val}`).classList.add("wrong");
+      }
+    }
+  });
+  showScore("mc-score", correct, m.mc.length);
+}
+
+function checkFITB() {
+  const m = modules[currentModIdx];
+  let correct = 0;
+  m.fitb.forEach((item, idx) => {
+    const input = document.getElementById(`fitb-${idx}`);
+    const hint = document.getElementById(`fitb-hint-${idx}`);
+    const val = input.value.trim().toLowerCase();
+    const target = item.ans.toLowerCase();
+    input.classList.remove("correct", "wrong");
+    if (val === target) {
+      input.classList.add("correct");
+      hint.textContent = "✓";
+      correct++;
+    } else {
+      input.classList.add("wrong");
+      hint.textContent = `→ ${item.ans}`;
+    }
+  });
+  showScore("fitb-score", correct, m.fitb.length);
+}
+
+function checkMatch() {
+  const m = modules[currentModIdx];
+  let correct = 0;
+  m.match.forEach((item, idx) => {
+    const sel = document.getElementById(`match-${idx}`);
+    sel.classList.remove("correct", "wrong");
+    if (sel.value === item.def) {
+      sel.classList.add("correct");
+      correct++;
+    } else {
+      sel.classList.add("wrong");
+    }
+  });
+  showScore("match-score", correct, m.match.length);
+}
+
+renderNav();
+renderModule();
+</script>
+</body>
+</html>index.html
